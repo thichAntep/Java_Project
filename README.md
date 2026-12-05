@@ -26,7 +26,7 @@ Mỗi form/panel có cặp file `.java` + `.form` trong `src/Interface`, mở đ
 
 ## Ghi chú
 Thời gian đặt sân nhập dạng `dd/MM/yyyy HH:mm`, ví dụ `25/12/2026 18:00`.
-## Note cách lệnh đẩy code lên 
+## Note cách tạo kéo của người tạo
  git init  
  git add README.md  
  git commit -m "first commit"  
@@ -35,4 +35,12 @@ Thời gian đặt sân nhập dạng `dd/MM/yyyy HH:mm`, ví dụ `25/12/2026 1
  git push -u origin main  ( main là nhánh (mối người 1 nhánh khác nhau tự đặt tên))
  ## Lệnh kéo code về
  git clone link_repo  
+ # Lệnh đẩy code lên của collab
+ git remote link_repo
+ git branch ten_nhanh  
+ git init  
+ git add .  
+ git commit -m "Nói gì đi"  
+ git push  
+ 
  
