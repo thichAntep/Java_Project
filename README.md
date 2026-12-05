@@ -27,10 +27,9 @@ Mỗi form/panel có cặp file `.java` + `.form` trong `src/Interface`, mở đ
 ## Ghi chú
 Thời gian đặt sân nhập dạng `dd/MM/yyyy HH:mm`, ví dụ `25/12/2026 18:00`.
 ## Note
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/thichAntep/Java_Project.git (Thay link cho các repo tương ứng
-)
-git push -u origin main
+ git init
+ git add README.md
+ git commit -m "first commit"
+ git branch -M main
+ git remote add origin https://github.com/thichAntep/Java_Project.git (Thay link cho các repo tương ứng)
+ git push -u origin main
