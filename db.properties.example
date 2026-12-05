@@ -1,0 +1,6 @@
+# Sao chep thanh db.properties roi dien thong tin that
+server=ten-server.database.windows.net
+port=1433
+database=ten-database
+user=ten-dang-nhap
+password=MAT_KHAU
