@@ -103,10 +103,32 @@ public class PhieuDat {
         return tong;
     }
 
-    /** MaHD, MaPhieu, TenSan, TenKH, NgayLap, TienSan, TienDV, TongTien */
-    public static List<Object[]> getHoaDon() throws SQLException {
+    // ---------- Hoa don & thong ke ----------
+    /** MaHD, MaPhieu, TenSan, TenKH, NgayLap, TienSan, TienDV, TongTien. maSan = "" la tat ca san. */
+    public static List<Object[]> getHoaDon(java.sql.Date tu, java.sql.Date den, String maSan) throws SQLException {
         return Connect.query("SELECT H.MaHD,H.MaPhieu,S.TenSan,K.TenKH,H.NgayLap,H.TienSan,H.TienDV,H.TongTien "
             + "FROM HoaDon H JOIN PhieuDat P ON P.MaPhieu=H.MaPhieu JOIN San S ON S.MaSan=P.MaSan "
-            + "JOIN KhachHang K ON K.MaKH=P.MaKH ORDER BY H.NgayLap DESC");
+            + "JOIN KhachHang K ON K.MaKH=P.MaKH "
+            + "WHERE CAST(H.NgayLap AS DATE) BETWEEN ? AND ? AND (?='' OR S.MaSan=?) ORDER BY H.NgayLap DESC",
+            tu, den, maSan, maSan);
+    }
+
+    /** Lich san hom nay: TenSan, TenKH, SDT, GioBatDau, GioKetThuc, TrangThai */
+    public static List<Object[]> getHomNay() throws SQLException {
+        return Connect.query("SELECT S.TenSan,K.TenKH,K.SDT,P.GioBatDau,P.GioKetThuc,P.TrangThai "
+            + "FROM PhieuDat P JOIN San S ON S.MaSan=P.MaSan JOIN KhachHang K ON K.MaKH=P.MaKH "
+            + "WHERE P.TrangThai<>N'Đã hủy' AND CAST(P.GioBatDau AS DATE)=CAST(? AS DATE) ORDER BY P.GioBatDau",
+            new Timestamp(System.currentTimeMillis()));
+    }
+
+    /** So luot dat hom nay, doanh thu hom nay, so san trong luc nay, tong so san. */
+    public static Object[] thongKeHomNay() throws SQLException {
+        Timestamp now = new Timestamp(System.currentTimeMillis());
+        return Connect.queryOne("SELECT "
+            + "(SELECT COUNT(*) FROM PhieuDat WHERE TrangThai<>N'Đã hủy' AND CAST(GioBatDau AS DATE)=CAST(? AS DATE)),"
+            + "(SELECT ISNULL(SUM(TongTien),0) FROM HoaDon WHERE CAST(NgayLap AS DATE)=CAST(? AS DATE)),"
+            + "(SELECT COUNT(*) FROM San S WHERE S.TrangThai<>N'Bảo trì' AND NOT EXISTS(SELECT 1 FROM PhieuDat P "
+            + "WHERE P.MaSan=S.MaSan AND P.TrangThai<>N'Đã hủy' AND P.GioBatDau<=? AND P.GioKetThuc>?)),"
+            + "(SELECT COUNT(*) FROM San)", now, now, now, now);
     }
 }

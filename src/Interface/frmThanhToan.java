@@ -91,6 +91,7 @@ public class frmThanhToan extends javax.swing.JFrame {
         lblTong = new javax.swing.JLabel();
         pnlButtons = new javax.swing.JPanel();
         btThanhToan = new javax.swing.JButton();
+        btIn = new javax.swing.JButton();
         btThoat = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -170,6 +171,13 @@ public class frmThanhToan extends javax.swing.JFrame {
             }
         });
         pnlButtons.add(btThanhToan);
+        btIn.setText("In hóa đơn");
+        btIn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btInActionPerformed(evt);
+            }
+        });
+        pnlButtons.add(btIn);
         btThoat.setText("Thoát");
         btThoat.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -225,6 +233,17 @@ public class frmThanhToan extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btThanhToanActionPerformed
 
+    private void btInActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btInActionPerformed
+        try {
+            jTable.print(javax.swing.JTable.PrintMode.FIT_WIDTH,
+                    new java.text.MessageFormat("HÓA ĐƠN - PHIẾU " + maPhieu),
+                    new java.text.MessageFormat("Tiền sân: " + lblTienSan.getText() + "   Dịch vụ: "
+                            + lblTienDV.getText() + "   TỔNG: " + lblTong.getText()));
+        } catch (java.awt.print.PrinterException e) {
+            JOptionPane.showMessageDialog(this, "Không in được: " + e.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btInActionPerformed
+
     private void btThoatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btThoatActionPerformed
         this.dispose();
     }//GEN-LAST:event_btThoatActionPerformed
@@ -252,6 +271,7 @@ public class frmThanhToan extends javax.swing.JFrame {
     private javax.swing.JLabel lblTong;
     private javax.swing.JPanel pnlButtons;
     private javax.swing.JButton btThanhToan;
+    private javax.swing.JButton btIn;
     private javax.swing.JButton btThoat;
     // End of variables declaration//GEN-END:variables
 }

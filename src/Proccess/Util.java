@@ -40,6 +40,17 @@ public class Util {
         return new Timestamp(f.parse(s.trim()).getTime());
     }
 
+    /** "dd/MM/yyyy" -> ngay SQL. */
+    public static java.sql.Date parseDate(String s) throws ParseException {
+        SimpleDateFormat f = new SimpleDateFormat("dd/MM/yyyy");
+        f.setLenient(false);
+        return new java.sql.Date(f.parse(s.trim()).getTime());
+    }
+
+    public static String fmtDate(java.util.Date d) {
+        return new SimpleDateFormat("dd/MM/yyyy").format(d);
+    }
+
     public static String fmtDateTime(Object o) {
         if (o == null) return "";
         return new SimpleDateFormat(DATE_FMT).format((java.util.Date) o);

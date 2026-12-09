@@ -99,7 +99,7 @@ public class frmDangNhap extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "Sai tên đăng nhập hoặc mật khẩu", "Thông báo", JOptionPane.ERROR_MESSAGE);
             }
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Không kết nối được cơ sở dữ liệu.\nKiểm tra file db.properties.\n\n" + ex.getMessage(), "Lỗi kết nối", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Không kết nối được cơ sở dữ liệu.\nFile cấu hình đang dùng: " + (Database.Connect.getConfigPath() == null ? "KHÔNG TÌM THẤY db.properties" : Database.Connect.getConfigPath()) + "\n\n" + ex.getMessage(), "Lỗi kết nối", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btDangNhapActionPerformed
 

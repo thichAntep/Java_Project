@@ -11,13 +11,14 @@ public class frmMain extends javax.swing.JFrame {
     public frmMain() {
         initComponents();
         setLocationRelativeTo(null);
-        lblXinChao.setText("Xin chào: " + Session.hoTen + "  (" + Session.vaiTro + ")");
-        // Chi quan ly moi duoc quan ly nhan vien va loai san / gia
-        if (!Session.isQuanLy()) {
-            btNhanVien.setEnabled(false);
-            btLoaiSan.setEnabled(false);
-        }
-        showPanel(new pnlDichVu()); // mo san bang dich vu
+        lblXinChao.setText("Xin chào: " + Session.hoTen + (Session.isQuanLy() ? "  (Admin)" : "  (Nhân viên)"));
+        // Chi admin (QuanLy) moi duoc quan ly san, khach hang, nhan vien
+        boolean admin = Session.isQuanLy();
+        btKhachHang.setVisible(admin);
+        btSan.setVisible(admin);
+        btLoaiSan.setVisible(admin);
+        btNhanVien.setVisible(admin);
+        showPanel(new pnlTrangChu());
     }
 
     /** Hien panel p o giua man hinh (ben phai menu). */
@@ -41,99 +42,126 @@ public class frmMain extends javax.swing.JFrame {
         lblTitle = new javax.swing.JLabel();
         lblXinChao = new javax.swing.JLabel();
         pnlMenu = new javax.swing.JPanel();
+        pnlNut = new javax.swing.JPanel();
+        btTrangChu = new javax.swing.JButton();
+        btDatSan = new javax.swing.JButton();
         btDichVu = new javax.swing.JButton();
+        btHoaDon = new javax.swing.JButton();
+        btKhachHang = new javax.swing.JButton();
         btSan = new javax.swing.JButton();
         btLoaiSan = new javax.swing.JButton();
-        btKhachHang = new javax.swing.JButton();
         btNhanVien = new javax.swing.JButton();
-        btDatSan = new javax.swing.JButton();
-        btHoaDon = new javax.swing.JButton();
         btDangXuat = new javax.swing.JButton();
         pnlNoiDung = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Quản lý sân bóng đá");
-        pnlHeader.setLayout(new java.awt.GridLayout(2, 1));
-        lblTitle.setFont(lblTitle.getFont().deriveFont(lblTitle.getFont().getStyle() | java.awt.Font.BOLD, lblTitle.getFont().getSize() + 12));
+        pnlHeader.setLayout(new java.awt.GridLayout(2, 1, 0, 0));
+        lblTitle.setText("HỆ THỐNG QUẢN LÝ SÂN BÓNG ĐÁ");
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 18));
         lblTitle.setForeground(new java.awt.Color(0, 100, 0));
         lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblTitle.setText("HỆ THỐNG QUẢN LÝ SÂN BÓNG ĐÁ");
-        lblTitle.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 0, 5, 0));
+        lblTitle.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 0, 4, 0));
         pnlHeader.add(lblTitle);
-        lblXinChao.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblXinChao.setText("Xin chào");
+        lblXinChao.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         pnlHeader.add(lblXinChao);
         getContentPane().add(pnlHeader, java.awt.BorderLayout.NORTH);
         pnlMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        pnlMenu.setPreferredSize(new java.awt.Dimension(210, 480));
-        pnlMenu.setLayout(new java.awt.GridLayout(8, 1, 0, 8));
+        pnlMenu.setPreferredSize(new java.awt.Dimension(190, 480));
+        pnlMenu.setLayout(new java.awt.BorderLayout());
+        pnlNut.setLayout(new java.awt.GridLayout(8, 1, 0, 8));
+        btTrangChu.setText("Trang chủ");
+        btTrangChu.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btTrangChuActionPerformed(evt);
+            }
+        });
+        pnlNut.add(btTrangChu);
+        btDatSan.setText("Đặt sân");
+        btDatSan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btDatSanActionPerformed(evt);
+            }
+        });
+        pnlNut.add(btDatSan);
         btDichVu.setText("Dịch vụ");
         btDichVu.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btDichVuActionPerformed(evt);
             }
         });
-        pnlMenu.add(btDichVu);
-        btSan.setText("Quản lý sân");
-        btSan.addActionListener(new java.awt.event.ActionListener() {
+        pnlNut.add(btDichVu);
+        btHoaDon.setText("Hóa đơn / Báo cáo");
+        btHoaDon.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btSanActionPerformed(evt);
+                btHoaDonActionPerformed(evt);
             }
         });
-        pnlMenu.add(btSan);
-        btLoaiSan.setText("Loại sân / Giá");
-        btLoaiSan.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btLoaiSanActionPerformed(evt);
-            }
-        });
-        pnlMenu.add(btLoaiSan);
+        pnlNut.add(btHoaDon);
         btKhachHang.setText("Khách hàng");
         btKhachHang.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btKhachHangActionPerformed(evt);
             }
         });
-        pnlMenu.add(btKhachHang);
+        pnlNut.add(btKhachHang);
+        btSan.setText("Quản lý sân");
+        btSan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btSanActionPerformed(evt);
+            }
+        });
+        pnlNut.add(btSan);
+        btLoaiSan.setText("Loại sân / Giá");
+        btLoaiSan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btLoaiSanActionPerformed(evt);
+            }
+        });
+        pnlNut.add(btLoaiSan);
         btNhanVien.setText("Nhân viên");
         btNhanVien.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btNhanVienActionPerformed(evt);
             }
         });
-        pnlMenu.add(btNhanVien);
-        btDatSan.setText("Đặt sân / Thanh toán");
-        btDatSan.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btDatSanActionPerformed(evt);
-            }
-        });
-        pnlMenu.add(btDatSan);
-        btHoaDon.setText("Hóa đơn");
-        btHoaDon.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btHoaDonActionPerformed(evt);
-            }
-        });
-        pnlMenu.add(btHoaDon);
+        pnlNut.add(btNhanVien);
+        pnlMenu.add(pnlNut, java.awt.BorderLayout.NORTH);
         btDangXuat.setText("Đăng xuất");
         btDangXuat.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btDangXuatActionPerformed(evt);
             }
         });
-        pnlMenu.add(btDangXuat);
+        pnlMenu.add(btDangXuat, java.awt.BorderLayout.SOUTH);
         getContentPane().add(pnlMenu, java.awt.BorderLayout.WEST);
-        pnlNoiDung.setPreferredSize(new java.awt.Dimension(900, 480));
+        pnlNoiDung.setPreferredSize(new java.awt.Dimension(820, 560));
         pnlNoiDung.setLayout(new java.awt.BorderLayout());
         getContentPane().add(pnlNoiDung, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btTrangChuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btTrangChuActionPerformed
+        showPanel(new pnlTrangChu());
+    }//GEN-LAST:event_btTrangChuActionPerformed
+
+    private void btDatSanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btDatSanActionPerformed
+        showPanel(new pnlDatSan());
+    }//GEN-LAST:event_btDatSanActionPerformed
+
     private void btDichVuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btDichVuActionPerformed
         showPanel(new pnlDichVu());
     }//GEN-LAST:event_btDichVuActionPerformed
+
+    private void btHoaDonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btHoaDonActionPerformed
+        showPanel(new pnlHoaDon());
+    }//GEN-LAST:event_btHoaDonActionPerformed
+
+    private void btKhachHangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btKhachHangActionPerformed
+        showPanel(new pnlKhachHang());
+    }//GEN-LAST:event_btKhachHangActionPerformed
 
     private void btSanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btSanActionPerformed
         showPanel(new pnlQuanLySan());
@@ -143,21 +171,9 @@ public class frmMain extends javax.swing.JFrame {
         showPanel(new pnlLoaiSan());
     }//GEN-LAST:event_btLoaiSanActionPerformed
 
-    private void btKhachHangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btKhachHangActionPerformed
-        showPanel(new pnlKhachHang());
-    }//GEN-LAST:event_btKhachHangActionPerformed
-
     private void btNhanVienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btNhanVienActionPerformed
         showPanel(new pnlNhanVien());
     }//GEN-LAST:event_btNhanVienActionPerformed
-
-    private void btDatSanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btDatSanActionPerformed
-        showPanel(new pnlDatSan());
-    }//GEN-LAST:event_btDatSanActionPerformed
-
-    private void btHoaDonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btHoaDonActionPerformed
-        showPanel(new pnlHoaDon());
-    }//GEN-LAST:event_btHoaDonActionPerformed
 
     private void btDangXuatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btDangXuatActionPerformed
         Session.tenDangNhap = null;
@@ -167,19 +183,20 @@ public class frmMain extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btDangXuatActionPerformed
 
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel pnlHeader;
     private javax.swing.JLabel lblTitle;
     private javax.swing.JLabel lblXinChao;
     private javax.swing.JPanel pnlMenu;
+    private javax.swing.JPanel pnlNut;
+    private javax.swing.JButton btTrangChu;
+    private javax.swing.JButton btDatSan;
     private javax.swing.JButton btDichVu;
+    private javax.swing.JButton btHoaDon;
+    private javax.swing.JButton btKhachHang;
     private javax.swing.JButton btSan;
     private javax.swing.JButton btLoaiSan;
-    private javax.swing.JButton btKhachHang;
     private javax.swing.JButton btNhanVien;
-    private javax.swing.JButton btDatSan;
-    private javax.swing.JButton btHoaDon;
     private javax.swing.JButton btDangXuat;
     private javax.swing.JPanel pnlNoiDung;
     // End of variables declaration//GEN-END:variables

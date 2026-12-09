@@ -1,5 +1,6 @@
 package Database;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.sql.Connection;
@@ -23,11 +24,44 @@ public class Connect {
         cfg.setProperty("database", "QuanLySanBong");
         cfg.setProperty("user", "sa");
         cfg.setProperty("password", "123456");
-        try (FileInputStream in = new FileInputStream("db.properties")) {
-            cfg.load(in);
-        } catch (IOException e) {
-            // khong co file thi dung gia tri mac dinh
+        loadConfig();
+    }
+
+    /** Tim db.properties: thu muc chay, thu muc cha, thu muc chua class/jar (va cha cua no). */
+    private static void loadConfig() {
+        List<File> dirs = new ArrayList<>();
+        File d = new File(System.getProperty("user.dir"));
+        for (int i = 0; i < 3 && d != null; i++, d = d.getParentFile()) {
+            dirs.add(d);
         }
+        try {
+            File loc = new File(Connect.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+            d = loc.isFile() ? loc.getParentFile() : loc;
+            for (int i = 0; i < 4 && d != null; i++, d = d.getParentFile()) {
+                dirs.add(d);
+            }
+        } catch (Exception e) {
+            // bo qua
+        }
+        for (File dir : dirs) {
+            File f = new File(dir, "db.properties");
+            if (f.isFile()) {
+                try (FileInputStream in = new FileInputStream(f)) {
+                    cfg.load(in);
+                    configPath = f.getAbsolutePath();
+                    return;
+                } catch (IOException e) {
+                    // thu thu muc tiep theo
+                }
+            }
+        }
+    }
+
+    private static String configPath = null;
+
+    /** Duong dan db.properties dang dung (null neu khong tim thay). */
+    public static String getConfigPath() {
+        return configPath;
     }
 
     public static Connection getConnection() throws SQLException {

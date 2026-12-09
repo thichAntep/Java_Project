@@ -30,7 +30,7 @@ CREATE TABLE NhanVien (
     Luong    DECIMAL(18,0) NOT NULL DEFAULT 0
 );
 
--- ---------- Tai khoan dang nhap (mat khau luu SHA-256) ----------
+-- ---------- Tai khoan dang nhap (mat khau luu dang van ban thuong) ----------
 CREATE TABLE TaiKhoan (
     TenDangNhap VARCHAR(50)   NOT NULL PRIMARY KEY,
     MatKhau     VARCHAR(64)   NOT NULL,
@@ -102,7 +102,7 @@ GO
 
 -- ================= DU LIEU MAU =================
 -- Tai khoan quan ly: admin / admin123
-INSERT INTO TaiKhoan VALUES ('admin', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256','admin123'), 2), N'Quản trị viên', N'QuanLy');
+INSERT INTO TaiKhoan VALUES ('admin', 'admin123', N'Quản trị viên', N'QuanLy');
 
 INSERT INTO NhanVien VALUES ('NV01', N'Nguyễn Văn An',  N'Nam', '0901000001', N'Quản lý',  12000000);
 INSERT INTO NhanVien VALUES ('NV02', N'Trần Thị Bình',  N'Nữ',  '0901000002', N'Thu ngân',  7000000);

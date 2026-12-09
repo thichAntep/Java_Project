@@ -3,11 +3,13 @@
 Cấu trúc theo bài mẫu `Mau_1.pdf`: 3 package `Database` (Connect), `Proccess` (xử lý dữ liệu), `Interface` (form JFrame).
 
 ## Chức năng
-- Đăng nhập / Đăng ký (mật khẩu lưu SHA-256). Tài khoản mẫu: `admin` / `123456` (vai trò QuanLy).
-- Quản lý sân (thêm / sửa / xóa / xem), loại sân & giá thuê, khách hàng, nhân viên, dịch vụ.
-- Đặt sân (chặn trùng giờ, chặn sân bảo trì), hủy phiếu.
-- Thêm dịch vụ vào phiếu, thanh toán (tạo hóa đơn), xem danh sách hóa đơn + doanh thu.
-- Nhân viên thường không mở được "Nhân viên" và "Loại sân / Giá".
+- Đăng nhập / Đăng ký (mật khẩu lưu dạng văn bản thường, không mã hóa). Tài khoản đăng ký mới là nhân viên.
+- **Admin và nhân viên:** Trang chủ, Đặt sân (hủy, thêm dịch vụ, thanh toán, in), Dịch vụ, Hóa đơn / Báo cáo doanh thu.
+- **Chỉ admin (vai trò `QuanLy`):** Khách hàng, Quản lý sân, Loại sân / Giá, Nhân viên.
+- Khi đặt sân, nhập số điện thoại: khách cũ tự điền tên, khách mới tự được thêm.
+
+## Luồng code
+`Interface` (form kéo thả) → `Proccess` (câu SQL) → `Database.Connect` (JDBC).
 
 ## Cài đặt
 1. Chạy `sql/QuanLySanBong.sql` trong SQL Server Management Studio (bật TCP/IP, port 1433).

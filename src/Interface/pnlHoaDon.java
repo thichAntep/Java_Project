@@ -1,29 +1,54 @@
 package Interface;
 
+import Proccess.Item;
 import Proccess.PhieuDat;
+import Proccess.San;
 import Proccess.Util;
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.text.MessageFormat;
+import java.text.ParseException;
+import java.util.Calendar;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
-/**
- *
- * @author Admin
- */
+/** Danh sach hoa don va bao cao doanh thu theo ngay, theo san. */
 public class pnlHoaDon extends javax.swing.JPanel {
 
     public pnlHoaDon() {
         initComponents();
+        Calendar c = Calendar.getInstance();
+        txtDen.setText(Util.fmtDate(c.getTime()));
+        c.set(Calendar.DAY_OF_MONTH, 1);
+        txtTu.setText(Util.fmtDate(c.getTime()));   // mac dinh: tu dau thang den hom nay
+        try {
+            cboSan.addItem(new Item("", "Tất cả sân"));
+            for (Object[] r : San.getAll()) {
+                cboSan.addItem(new Item((String) r[0], (String) r[1]));
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Lỗi tải sân: " + e.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
+        }
+        showData();
+    }
+
+    private void showData() {
         DefaultTableModel tableModel = (DefaultTableModel) jTable.getModel();
         try {
+            tableModel.setRowCount(0);
             BigDecimal sum = BigDecimal.ZERO;
-            for (Object[] r : PhieuDat.getHoaDon()) {
+            for (Object[] r : PhieuDat.getHoaDon(Util.parseDate(txtTu.getText()),
+                    Util.parseDate(txtDen.getText()), Util.selectedId(cboSan))) {
                 sum = sum.add((BigDecimal) r[7]);
                 r[4] = Util.fmtDateTime(r[4]);
+                r[5] = Util.money(r[5]);
+                r[6] = Util.money(r[6]);
+                r[7] = Util.money(r[7]);
                 tableModel.addRow(r);
             }
-            lblTong.setText("Tổng doanh thu: " + Util.money(sum) + " đ");
+            lblTong.setText("Số hóa đơn: " + tableModel.getRowCount() + "     Tổng doanh thu: " + Util.money(sum) + " đ");
+        } catch (ParseException e) {
+            JOptionPane.showMessageDialog(this, "Ngày nhập dạng dd/MM/yyyy", "Thông báo", JOptionPane.WARNING_MESSAGE);
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this, "Lỗi tải hóa đơn: " + e.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
         }
@@ -38,19 +63,74 @@ public class pnlHoaDon extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pnlTren = new javax.swing.JPanel();
+        lblTitle = new javax.swing.JLabel();
+        pnlLoc = new javax.swing.JPanel();
+        lblTu = new javax.swing.JLabel();
+        txtTu = new javax.swing.JTextField();
+        lblDen = new javax.swing.JLabel();
+        txtDen = new javax.swing.JTextField();
+        lblSan = new javax.swing.JLabel();
+        cboSan = new javax.swing.JComboBox<>();
+        btXem = new javax.swing.JButton();
+        btChiTiet = new javax.swing.JButton();
+        btIn = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable = new javax.swing.JTable();
-        pnlSouth = new javax.swing.JPanel();
         lblTong = new javax.swing.JLabel();
 
-        setLayout(new java.awt.BorderLayout());
-        jScrollPane1.setPreferredSize(new java.awt.Dimension(900, 380));
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 8, 10));
+        setLayout(new java.awt.BorderLayout(0, 8));
+        pnlTren.setLayout(new java.awt.BorderLayout());
+        lblTitle.setText("HÓA ĐƠN - BÁO CÁO DOANH THU");
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 18));
+        lblTitle.setForeground(new java.awt.Color(0, 100, 0));
+        lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTitle.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 0, 4, 0));
+        pnlTren.add(lblTitle, java.awt.BorderLayout.NORTH);
+        pnlLoc.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 6, 4));
+        lblTu.setText("Từ ngày:");
+        pnlLoc.add(lblTu);
+        txtTu.setColumns(8);
+        pnlLoc.add(txtTu);
+        lblDen.setText("Đến ngày:");
+        pnlLoc.add(lblDen);
+        txtDen.setColumns(8);
+        pnlLoc.add(txtDen);
+        lblSan.setText("Sân:");
+        pnlLoc.add(lblSan);
+        cboSan.setPreferredSize(new java.awt.Dimension(130, 24));
+        pnlLoc.add(cboSan);
+        btXem.setText("Xem");
+        btXem.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btXemActionPerformed(evt);
+            }
+        });
+        pnlLoc.add(btXem);
+        btChiTiet.setText("Xem hóa đơn");
+        btChiTiet.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btChiTietActionPerformed(evt);
+            }
+        });
+        pnlLoc.add(btChiTiet);
+        btIn.setText("In báo cáo");
+        btIn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btInActionPerformed(evt);
+            }
+        });
+        pnlLoc.add(btIn);
+        pnlTren.add(pnlLoc, java.awt.BorderLayout.CENTER);
+        add(pnlTren, java.awt.BorderLayout.NORTH);
+        jScrollPane1.setPreferredSize(new java.awt.Dimension(720, 320));
         jTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
             new String [] {
-                "Mã HD", "Mã phiếu", "Sân", "Khách hàng", "Ngày lập", "Tiền sân", "Tiền DV", "Tổng tiền"
+                "Mã HĐ", "Mã phiếu", "Sân", "Khách hàng", "Ngày lập", "Tiền sân", "Tiền DV", "Tổng tiền"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -61,21 +141,53 @@ public class pnlHoaDon extends javax.swing.JPanel {
                 return canEdit [columnIndex];
             }
         });
+        jTable.setRowHeight(24);
         jScrollPane1.setViewportView(jTable);
         add(jScrollPane1, java.awt.BorderLayout.CENTER);
-        pnlSouth.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 12, 8, 12));
-        pnlSouth.setLayout(new java.awt.BorderLayout());
-        lblTong.setFont(lblTong.getFont().deriveFont(lblTong.getFont().getStyle() | java.awt.Font.BOLD, lblTong.getFont().getSize() + 4));
         lblTong.setText("Tổng doanh thu: 0 đ");
-        pnlSouth.add(lblTong, java.awt.BorderLayout.WEST);
-        add(pnlSouth, java.awt.BorderLayout.SOUTH);
+        lblTong.setFont(new java.awt.Font("Segoe UI", 1, 15));
+        lblTong.setForeground(new java.awt.Color(200, 0, 0));
+        lblTong.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        add(lblTong, java.awt.BorderLayout.SOUTH);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btXemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btXemActionPerformed
+        showData();
+    }//GEN-LAST:event_btXemActionPerformed
+
+    private void btChiTietActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btChiTietActionPerformed
+        int row = jTable.getSelectedRow();
+        if (row < 0) {
+            JOptionPane.showMessageDialog(this, "Vui lòng chọn 1 hóa đơn", "Thông báo", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        new frmThanhToan(((Number) jTable.getValueAt(row, 1)).intValue()).setVisible(true);
+    }//GEN-LAST:event_btChiTietActionPerformed
+
+    private void btInActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btInActionPerformed
+        try {
+            jTable.print(javax.swing.JTable.PrintMode.FIT_WIDTH,
+                    new MessageFormat("BÁO CÁO DOANH THU"), new MessageFormat(lblTong.getText()));
+        } catch (java.awt.print.PrinterException e) {
+            JOptionPane.showMessageDialog(this, "Không in được: " + e.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btInActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel pnlTren;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JPanel pnlLoc;
+    private javax.swing.JLabel lblTu;
+    private javax.swing.JTextField txtTu;
+    private javax.swing.JLabel lblDen;
+    private javax.swing.JTextField txtDen;
+    private javax.swing.JLabel lblSan;
+    private javax.swing.JComboBox<Proccess.Item> cboSan;
+    private javax.swing.JButton btXem;
+    private javax.swing.JButton btChiTiet;
+    private javax.swing.JButton btIn;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable;
-    private javax.swing.JPanel pnlSouth;
     private javax.swing.JLabel lblTong;
     // End of variables declaration//GEN-END:variables
 }

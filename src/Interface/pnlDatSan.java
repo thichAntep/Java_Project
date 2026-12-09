@@ -23,18 +23,24 @@ public class pnlDatSan extends javax.swing.JPanel {
         tableModel = (DefaultTableModel) jTable.getModel();
         showDataCombo();
         showData();
+        goiYGio();
     }
 
-    //Do du lieu san va khach hang vao combobox
+    //Dien san gio hom nay de chi can sua lai
+    private void goiYGio() {
+        String homNay = Util.fmtDate(new java.util.Date());
+        txtBatDau.setText(homNay + " 18:00");
+        txtKetThuc.setText(homNay + " 19:30");
+        txtSDT.setText(null);
+        txtTen.setText(null);
+    }
+
+    //Do du lieu san vao combobox
     private void showDataCombo() {
         try {
             cboSan.removeAllItems();
             for (Object[] r : San.getAll()) {
                 cboSan.addItem(new Item((String) r[0], r[1] + " (" + r[3] + ")"));
-            }
-            cboKhach.removeAllItems();
-            for (Object[] r : KhachHang.getAll()) {
-                cboKhach.addItem(new Item((String) r[0], r[1] + " - " + r[2]));
             }
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this, "Lỗi tải dữ liệu: " + e.getMessage(), "Thông báo", JOptionPane.ERROR_MESSAGE);
@@ -80,8 +86,10 @@ public class pnlDatSan extends javax.swing.JPanel {
         pnlForm = new javax.swing.JPanel();
         lblSan = new javax.swing.JLabel();
         cboSan = new javax.swing.JComboBox<>();
-        lblKhach = new javax.swing.JLabel();
-        cboKhach = new javax.swing.JComboBox<>();
+        lblSDT = new javax.swing.JLabel();
+        txtSDT = new javax.swing.JTextField();
+        lblTen = new javax.swing.JLabel();
+        txtTen = new javax.swing.JTextField();
         lblBatDau = new javax.swing.JLabel();
         txtBatDau = new javax.swing.JTextField();
         lblKetThuc = new javax.swing.JLabel();
@@ -95,31 +103,39 @@ public class pnlDatSan extends javax.swing.JPanel {
         jTable = new javax.swing.JTable();
 
         setLayout(new java.awt.BorderLayout());
-        lblTitle.setFont(lblTitle.getFont().deriveFont(lblTitle.getFont().getStyle() | java.awt.Font.BOLD, lblTitle.getFont().getSize() + 8));
+        lblTitle.setText("ĐẶT SÂN");
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 18));
         lblTitle.setForeground(new java.awt.Color(0, 100, 0));
         lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblTitle.setText("ĐẶT SÂN & THANH TOÁN");
-        lblTitle.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 5, 0));
+        lblTitle.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 0, 4, 0));
         add(lblTitle, java.awt.BorderLayout.NORTH);
         pnlMain.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 10, 10));
         pnlMain.setLayout(new java.awt.BorderLayout());
         pnlTop.setLayout(new java.awt.BorderLayout());
-        pnlForm.setBorder(javax.swing.BorderFactory.createTitledBorder("Đặt sân mới (giờ dạng dd/MM/yyyy HH:mm)"));
-        pnlForm.setLayout(new java.awt.GridLayout(2, 4, 8, 8));
+        pnlForm.setBorder(javax.swing.BorderFactory.createTitledBorder("Thông tin đặt sân"));
+        pnlForm.setLayout(new java.awt.GridLayout(5, 2, 8, 6));
         lblSan.setText("Sân:");
         pnlForm.add(lblSan);
         pnlForm.add(cboSan);
-        lblKhach.setText("Khách hàng:");
-        pnlForm.add(lblKhach);
-        pnlForm.add(cboKhach);
-        lblBatDau.setText("Bắt đầu:");
+        lblSDT.setText("Số điện thoại khách:");
+        pnlForm.add(lblSDT);
+        txtSDT.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtSDTFocusLost(evt);
+            }
+        });
+        pnlForm.add(txtSDT);
+        lblTen.setText("Tên khách:");
+        pnlForm.add(lblTen);
+        pnlForm.add(txtTen);
+        lblBatDau.setText("Bắt đầu (dd/MM/yyyy HH:mm):");
         pnlForm.add(lblBatDau);
         pnlForm.add(txtBatDau);
-        lblKetThuc.setText("Kết thúc:");
+        lblKetThuc.setText("Kết thúc (dd/MM/yyyy HH:mm):");
         pnlForm.add(lblKetThuc);
         pnlForm.add(txtKetThuc);
         pnlTop.add(pnlForm, java.awt.BorderLayout.CENTER);
-        pnlButtons.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 10, 8));
+        pnlButtons.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 10, 6));
         btDat.setText("Đặt sân");
         btDat.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -150,7 +166,7 @@ public class pnlDatSan extends javax.swing.JPanel {
         pnlButtons.add(btLamMoi);
         pnlTop.add(pnlButtons, java.awt.BorderLayout.SOUTH);
         pnlMain.add(pnlTop, java.awt.BorderLayout.NORTH);
-        jScrollPane1.setPreferredSize(new java.awt.Dimension(820, 260));
+        jScrollPane1.setPreferredSize(new java.awt.Dimension(720, 320));
         jTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -167,22 +183,29 @@ public class pnlDatSan extends javax.swing.JPanel {
                 return canEdit [columnIndex];
             }
         });
+        jTable.setRowHeight(24);
         jScrollPane1.setViewportView(jTable);
         pnlMain.add(jScrollPane1, java.awt.BorderLayout.CENTER);
         add(pnlMain, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btDatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btDatActionPerformed
-        if (cboSan.getSelectedItem() == null || cboKhach.getSelectedItem() == null) {
-            JOptionPane.showMessageDialog(this, "Cần có sân và khách hàng trước khi đặt", "Thông báo", JOptionPane.WARNING_MESSAGE);
+        String sdt = txtSDT.getText().trim();
+        String ten = txtTen.getText().trim();
+        if (cboSan.getSelectedItem() == null || !sdt.matches("[0-9]{9,11}") || ten.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Chọn sân, nhập số điện thoại (9-11 số) và tên khách", "Thông báo", JOptionPane.WARNING_MESSAGE);
             return;
         }
         try {
-            PhieuDat.insert(Util.selectedId(cboSan), Util.selectedId(cboKhach),
-                    Util.parseDateTime(txtBatDau.getText()), Util.parseDateTime(txtKetThuc.getText()));
+            java.sql.Timestamp batDau = Util.parseDateTime(txtBatDau.getText());
+            java.sql.Timestamp ketThuc = Util.parseDateTime(txtKetThuc.getText());
+            if (!ketThuc.after(new java.util.Date())) {
+                JOptionPane.showMessageDialog(this, "Giờ đặt đã qua", "Thông báo", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            PhieuDat.insert(Util.selectedId(cboSan), KhachHang.timHoacThem(ten, sdt), batDau, ketThuc);
             showData();
-            txtBatDau.setText(null);
-            txtKetThuc.setText(null);
+            goiYGio();
             JOptionPane.showMessageDialog(this, "Đặt sân thành công");
         } catch (ParseException e) {
             JOptionPane.showMessageDialog(this, "Giờ không hợp lệ. Nhập dạng: 25/12/2026 18:00", "Thông báo", JOptionPane.WARNING_MESSAGE);
@@ -230,7 +253,20 @@ public class pnlDatSan extends javax.swing.JPanel {
     private void btLamMoiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btLamMoiActionPerformed
         showDataCombo();
         showData();
+        goiYGio();
     }//GEN-LAST:event_btLamMoiActionPerformed
+
+    private void txtSDTFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtSDTFocusLost
+        // Khach cu: tu dien ten theo so dien thoai
+        try {
+            Object[] kh = KhachHang.timTheoSdt(txtSDT.getText().trim());
+            if (kh != null) {
+                txtTen.setText((String) kh[1]);
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Lỗi tìm khách: " + e.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_txtSDTFocusLost
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -239,9 +275,11 @@ public class pnlDatSan extends javax.swing.JPanel {
     private javax.swing.JPanel pnlTop;
     private javax.swing.JPanel pnlForm;
     private javax.swing.JLabel lblSan;
-    private javax.swing.JComboBox<Item> cboSan;
-    private javax.swing.JLabel lblKhach;
-    private javax.swing.JComboBox<Item> cboKhach;
+    private javax.swing.JComboBox<Proccess.Item> cboSan;
+    private javax.swing.JLabel lblSDT;
+    private javax.swing.JTextField txtSDT;
+    private javax.swing.JLabel lblTen;
+    private javax.swing.JTextField txtTen;
     private javax.swing.JLabel lblBatDau;
     private javax.swing.JTextField txtBatDau;
     private javax.swing.JLabel lblKetThuc;

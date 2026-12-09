@@ -10,7 +10,7 @@ public class TaiKhoan {
     public static boolean dangNhap(String user, String pass) throws SQLException {
         Object[] r = Connect.queryOne(
             "SELECT TenDangNhap, HoTen, VaiTro FROM TaiKhoan WHERE TenDangNhap=? AND MatKhau=?",
-            user, Util.sha256(pass));
+            user, pass);
         if (r == null) return false;
         Session.tenDangNhap = (String) r[0];
         Session.hoTen = (String) r[1];
@@ -25,6 +25,6 @@ public class TaiKhoan {
     /** Dang ky moi: mac dinh vai tro NhanVien. */
     public static void dangKy(String user, String pass, String hoTen) throws SQLException {
         Connect.update("INSERT INTO TaiKhoan(TenDangNhap,MatKhau,HoTen,VaiTro) VALUES(?,?,?,N'NhanVien')",
-            user, Util.sha256(pass), hoTen);
+            user, pass, hoTen);
     }
 }
